@@ -52,7 +52,7 @@ export const issueCsrfToken = (req, res) => {
     res.cookie(CSRF_COOKIE_NAME, token, {
         httpOnly: false,
         secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
+        sameSite: "none",
         path: "/",
         maxAge: 24 * 60 * 60 * 1000
     });
