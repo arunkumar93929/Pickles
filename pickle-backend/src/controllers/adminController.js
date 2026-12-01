@@ -35,7 +35,7 @@ const durationToMilliseconds = (duration) => {
 const getCookieOptions = () => ({
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     maxAge: durationToMilliseconds(process.env.JWT_EXPIRES_IN),
     path: "/"
 });
